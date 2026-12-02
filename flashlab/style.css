@@ -1,0 +1,53 @@
+/* FLASH LAB web sayfaları — uygulamayla aynı "Asker" paleti. */
+:root {
+  --bg: #0f0e0e;
+  --card: #181616;
+  --line: #2c2626;
+  --text: #eeeeee;
+  --muted: #a8a3a3;
+  --olive: #8b9a46;
+  --olive-hi: #a9b865;
+  --burgundy: #541212;
+  --danger: #e5584f;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(ellipse at 50% -10%, #3a1010 0%, var(--bg) 55%) no-repeat, var(--bg);
+  min-height: 100vh;
+}
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+a { color: var(--olive-hi); }
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0.01em; }
+h1 { font-size: 30px; margin: 8px 0 4px; }
+h2 { font-size: 20px; margin: 28px 0 8px; }
+h3 { font-size: 16px; margin: 18px 0 4px; }
+p, li { color: var(--text); }
+.muted { color: var(--muted); font-size: 14px; }
+.top { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; letter-spacing: 0.08em; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.langs button {
+  background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px;
+  padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer;
+}
+.langs button.on { color: var(--text); border-color: var(--olive); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
+.card.accent { border-color: var(--olive); }
+.card.danger { border-color: var(--danger); }
+.btn {
+  display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+  background: var(--olive); color: #0f0e0e; font-weight: 700; border: 0; border-radius: 12px;
+  padding: 15px 18px; font-size: 16px; margin: 10px 0; font-family: inherit;
+}
+.btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.code { font: 700 36px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: 0.18em; color: var(--olive-hi); text-align: center; margin: 8px 0; }
+.hero { text-align: center; padding: 28px 0 8px; }
+.hero img { width: 96px; height: 96px; border-radius: 24px; }
+.tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--olive); color: var(--olive-hi); }
+ul { padding-left: 20px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+/* İki dil: html[lang] hangi dil açıksa o görünür. */
+html[lang="tr"] [lang="en"], html[lang="en"] [lang="tr"] { display: none !important; }

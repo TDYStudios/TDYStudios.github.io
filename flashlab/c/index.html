@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLASH LAB paylaşım kodu</title>
+<meta name="title-tr" content="FLASH LAB paylaşım kodu">
+<meta name="title-en" content="FLASH LAB share code">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="FLASH LAB paylaşım kodu">
+<meta property="og:description" content="Bir oyuncu sana FLASH LAB ayarını ya da HUD düzenini gönderdi. Dokun ve uygulamada aç.">
+<meta property="og:image" content="https://tdystudios.github.io/flashlab/icon.svg">
+<meta name="theme-color" content="#0F0E0E">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../lang.js"></script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="brand" href="../"><img src="../icon.svg" alt="">FLASH LAB</a>
+    <div class="langs"><button data-set-lang="tr">TR</button> <button data-set-lang="en">EN</button></div>
+  </div>
+
+  <div id="ok" hidden>
+    <h1 lang="tr">Sana bir paylaşım geldi</h1>
+    <h1 lang="en">Someone shared with you</h1>
+
+    <div class="card accent">
+      <p class="muted" style="text-align:center;margin:0">
+        <span lang="tr">Paylaşım kodu</span><span lang="en">Share code</span>
+      </p>
+      <div class="code" id="code"></div>
+      <p id="info" class="muted" style="text-align:center;margin:0"></p>
+    </div>
+
+    <a class="btn" id="open" href="#">
+      <span lang="tr">Uygulamada aç</span><span lang="en">Open in the app</span>
+    </a>
+    <button class="btn secondary" id="copy" type="button">
+      <span lang="tr" id="copy-tr">Kodu kopyala</span><span lang="en" id="copy-en">Copy code</span>
+    </button>
+
+    <div class="card">
+      <p lang="tr" style="margin:0"><b>Uygulama yüklü değilse:</b> "Uygulamada aç" seni Google Play'e götürür. FLASH LAB'i yükleyip açınca kısa kurulumdan sonra bu linke tekrar dokun ya da Topluluk → <b>Kod gir</b> kısmına kodu yaz.</p>
+      <p lang="en" style="margin:0"><b>Don't have the app?</b> "Open in the app" takes you to Google Play. Install and open FLASH LAB, finish the quick setup, then tap this link again or type the code in Community → <b>Enter code</b>.</p>
+    </div>
+  </div>
+
+  <div id="bad" hidden>
+    <h1 lang="tr">Kod geçersiz</h1>
+    <h1 lang="en">Invalid code</h1>
+    <p lang="tr">Bu linkteki paylaşım kodu okunamadı. Gönderen kişiden kodu tekrar iste.</p>
+    <p lang="en">The share code in this link couldn't be read. Ask the sender for the code again.</p>
+    <a class="btn" href="../"><span lang="tr">FLASH LAB'i tanı</span><span lang="en">About FLASH LAB</span></a>
+  </div>
+
+  <footer>
+    <a href="../privacy/"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a> ·
+    <span lang="tr">FLASH LAB, PUBG MOBILE veya KRAFTON ile bağlantılı değildir.</span>
+    <span lang="en">FLASH LAB is not affiliated with PUBG MOBILE or KRAFTON.</span>
+  </footer>
+</main>
+<script>
+(function () {
+  // Canlı sunucu (yalnızca herkese açık anahtar; veriler RLS ile korunur).
+  var SUPABASE_URL = 'https://lxxprqvlariwzlmulzfo.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_ey7JjdmLPH3FFNsqu26neA_gIOeq1XW';
+  var PACKAGE = 'com.tdystudios.flashlab';
+  var PLAY = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+
+  var raw = new URLSearchParams(location.search).get('k') || '';
+  var code = raw.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6,10}$/.test(code)) {
+    document.getElementById('bad').hidden = false;
+    return;
+  }
+  document.getElementById('ok').hidden = false;
+  document.getElementById('code').textContent = code;
+
+  // Android Chrome: uygulama yüklüyse açar, değilse Play Store'a gider.
+  var isAndroid = /android/i.test(navigator.userAgent);
+  var open = document.getElementById('open');
+  open.href = isAndroid
+    ? 'intent://community/' + code + '#Intent;scheme=flashlab;package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
+    : PLAY;
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var done = function () {
+      document.getElementById('copy-tr').textContent = 'Kopyalandı ✓';
+      document.getElementById('copy-en').textContent = 'Copied ✓';
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+  });
+
+  // Kısa önizleme: tür, beğeni ve kopyalanma sayısı (ayar değerleri gösterilmez).
+  fetch(SUPABASE_URL + '/rest/v1/rpc/shared_preview', {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_code: code })
+  })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) {
+      var it = Array.isArray(rows) ? rows[0] : null;
+      var info = document.getElementById('info');
+      // İki dil için ayrı satır; takma ad textContent ile eklenir (HTML olarak yorumlanmaz).
+      var put = function (tr, en) {
+        info.textContent = '';
+        [['tr', tr], ['en', en]].forEach(function (p) {
+          var s = document.createElement('span');
+          s.lang = p[0];
+          s.textContent = p[1];
+          info.appendChild(s);
+        });
+      };
+      if (!it) {
+        put('Önizleme yok; kod uygulamada yine denenebilir.', 'No preview; you can still try the code in the app.');
+        return;
+      }
+      var who = it.nickname ? ' · ' + it.nickname : '';
+      var f = it.finger_count;
+      put(
+        (it.kind === 'hud' ? 'HUD düzeni' : 'Hassasiyet profili') + (f ? ' · ' + f + ' parmak' : '') + who +
+          ' · ' + it.likes + ' işe yaradı · ' + it.copies + ' kopya',
+        (it.kind === 'hud' ? 'HUD layout' : 'Sensitivity profile') + (f ? ' · ' + f + ' fingers' : '') + who +
+          ' · ' + it.likes + ' found it useful · ' + it.copies + ' copies'
+      );
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
