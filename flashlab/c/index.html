@@ -34,6 +34,16 @@
       <p id="info" class="muted" style="text-align:center;margin:0"></p>
     </div>
 
+    <div class="card" id="game" hidden>
+      <p class="muted" style="margin:0"><span lang="tr">Oyun kodu (paylaşan oyuncu ekledi)</span><span lang="en">Game code (added by the sharer)</span></p>
+      <div class="code" id="game-code" style="font-size:22px;letter-spacing:0.06em;word-break:break-all"></div>
+      <button class="btn secondary" id="game-copy" type="button">
+        <span lang="tr" id="game-copy-tr">Oyun kodunu kopyala</span><span lang="en" id="game-copy-en">Copy game code</span>
+      </button>
+      <p class="muted" lang="tr" style="margin:0">Oyunda: Ayarlar → Hassasiyet → Düzen yönetimi → kodu yapıştır → Önizle → Kullan. FLASH LAB oyun kodlarını doğrulayamaz.</p>
+      <p class="muted" lang="en" style="margin:0">In the game: Settings → Sensitivity → Layout management → paste the code → Preview → Use. FLASH LAB can't verify game codes.</p>
+    </div>
+
     <a class="btn" id="open" href="#">
       <span lang="tr">Uygulamada aç</span><span lang="en">Open in the app</span>
     </a>
@@ -117,6 +127,17 @@
       if (!it) {
         put('Önizleme yok; kod uygulamada yine denenebilir.', 'No preview; you can still try the code in the app.');
         return;
+      }
+      if (it.game_code && /^[A-Za-z0-9-]{4,64}$/.test(it.game_code)) {
+        var g = it.game_code;
+        document.getElementById('game').hidden = false;
+        document.getElementById('game-code').textContent = g;
+        document.getElementById('game-copy').addEventListener('click', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(g).then(function () {
+            document.getElementById('game-copy-tr').textContent = 'Kopyalandı ✓';
+            document.getElementById('game-copy-en').textContent = 'Copied ✓';
+          }, function () {});
+        });
       }
       var who = it.nickname ? ' · ' + it.nickname : '';
       var f = it.finger_count;
