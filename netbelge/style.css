@@ -1,0 +1,33 @@
+/* NetBelge web sayfaları — uygulamadaki "kâğıt & mühür" paleti. */
+:root {
+  --bg: #f7f4ee;
+  --card: #fffdf9;
+  --line: #ddd7ca;
+  --text: #18181b;
+  --muted: #57534e;
+  --forest: #1b4332;
+  --seal: #c84b31;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121312; --card: #1b1d1b; --line: #323632; --text: #f4f1ea; --muted: #b5afa6; --forest: #74c69d; --seal: #e07a5f; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
+a { color: var(--forest); }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 30px; margin: 8px 0 4px; }
+h2 { font-size: 20px; margin: 28px 0 8px; }
+.muted { color: var(--muted); font-size: 14px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; letter-spacing: 0.08em; }
+.seal { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--seal); color: var(--seal); font: 700 14px ui-monospace, monospace; }
+.langs button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.langs button.on { color: var(--text); border-color: var(--forest); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
+article { display: none; }
+html[lang="tr"] article[lang="tr"], html[lang="en"] article[lang="en"] { display: block; }
+footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+code { font-size: 14px; }
