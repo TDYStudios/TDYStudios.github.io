@@ -1,5 +1,5 @@
-@font-face{font-family:"Baloo 2";font-weight:800;src:url(baloo2-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
-@font-face{font-family:"Baloo 2";font-weight:800;src:url(baloo2-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(baloo2-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(baloo2-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 *{box-sizing:border-box}body{margin:0;background:#f4f6ff;color:#1a2148;font:1.05rem/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
 header{padding:1.1rem;background:linear-gradient(#2f7dff,#1c4fd6);color:#ffc93c;text-align:center;font:800 1.9rem/1 "Baloo 2",system-ui;text-shadow:0 .1em 0 #0a0e2c}
 main{max-width:42rem;margin:0 auto;padding:1.4rem 1.1rem 4rem;overflow-wrap:anywhere}
